@@ -1,0 +1,24 @@
+streamlit>=1.40
+pandas>=2.2
+numpy>=1.26
+plotly>=5.24
+requests>=2.32
+python-dotenv>=1.0
+scipy>=1.13
+scikit-learn>=1.5
+pillow>=10.4
+joblib>=1.4
+# 1 · surgery phases
+torch>=2.4
+torchvision>=0.19
+opencv-python-headless>=4.10
+# 2 · baby cry
+librosa>=0.10.2
+soundfile>=0.12
+transformers>=4.45
+# 3 · pill identifier (DINOv2 via transformers)
+# 4 · fall-risk walk test
+mediapipe>=0.10.14
+# 5 · trial matcher
+sentence-transformers>=3.0
+anthropic>=0.75
