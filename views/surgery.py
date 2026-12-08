@@ -91,7 +91,7 @@ def _live() -> None:
     def show(i: int) -> None:
         with view.container():
             a, b = st.columns([1, 2.2])
-            a.image(frames[i], caption=f"t = {i} s", use_container_width=True)
+            a.image(frames[i], caption=f"t = {i} s", width="stretch")
             ph = int(lstm_pred[i])
             ok = ph == y[i]
             b.markdown(f'<div class="ml-eyebrow">Now</div><div style="font-size:1.5rem;font-weight:700;color:{PCOL[ph]}">{SIM.PHASES[ph]}</div>'
@@ -100,7 +100,7 @@ def _live() -> None:
             f = go.Figure(go.Bar(x=SIM.PHASES, y=probs[i], marker_color=PCOL))
             f.update_layout(yaxis_range=[0, 1], yaxis_tickformat=".0%", margin=dict(t=10), xaxis_tickangle=-25)
             f.update_layout(template="medlab", height=210)
-            b.plotly_chart(f, use_container_width=True, config={"displayModeBar": False}, key=f"surg_p_{i}")
+            b.plotly_chart(f, width="stretch", config={"displayModeBar": False}, key=f"surg_p_{i}")
             T.fig(_ribbon(y, {"Labels": y, "CNN only": frame_pred, "CNN + LSTM": lstm_pred}, upto=i + 1), 290, key=f"surg_r_{i}")
 
     if play:

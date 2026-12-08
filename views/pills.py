@@ -72,8 +72,8 @@ def _identify(idx: dict) -> None:
         res = S.search(idx, im, k=5)
     c1, c2 = st.columns([1, 2.4])
     with c1:
-        st.image(im, caption="Your photo", use_container_width=True)
-        st.image(S.crop(im), caption="What the model looks at (auto-cropped)", use_container_width=True)
+        st.image(im, caption="Your photo", width="stretch")
+        st.image(S.crop(im), caption="What the model looks at (auto-cropped)", width="stretch")
     with c2:
         top = res.iloc[0]
         strong = top["similarity"] >= 1.0  # calibrated on the test photos: #1 was right 94% of the time above this, ~78% below
@@ -86,7 +86,7 @@ def _identify(idx: dict) -> None:
         st.markdown(head, unsafe_allow_html=True)
         for j, r in res.iterrows():
             a, b = st.columns([1, 3.2])
-            a.image(Image.open(S.DIR / r["file"]), use_container_width=True)
+            a.image(Image.open(S.DIR / r["file"]), width="stretch")
             b.markdown(f'<div style="padding-top:6px"><div class="ml-muted ml-mono">#{j + 1} · NDC {r["ndc"]}</div>'
                        f'<div style="font-weight:650;font-size:1.02rem">{T.e(r["name"].title())}</div>'
                        f'<div class="ml-muted">score {r["similarity"]:.2f} · shape {r["shape"]:.2f} · colour {r["color"]:.2f}</div></div>', unsafe_allow_html=True)
@@ -134,5 +134,5 @@ def _library(idx: dict) -> None:
     cols = st.columns(6)
     for k, (_, r) in enumerate(show.head(24).iterrows()):
         with cols[k % 6]:
-            st.image(Image.open(S.DIR / r["file"]), use_container_width=True)
+            st.image(Image.open(S.DIR / r["file"]), width="stretch")
             st.caption(r["name"].title()[:60])

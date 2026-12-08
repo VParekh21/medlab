@@ -1,0 +1,34 @@
+{
+ "data": "demo",
+ "train_videos": 12,
+ "test_videos": 6,
+ "test_frames": 2612,
+ "Per-frame CNN (no memory)": {
+  "accuracy": 0.9586523736600306,
+  "macro_f1": 0.9568480053888357,
+  "jaccard": 0.9223465717158873,
+  "per_phase_f1": {
+   "Preparation": 0.827,
+   "Calot triangle dissection": 0.942,
+   "Clipping and cutting": 0.983,
+   "Gallbladder dissection": 0.99,
+   "Gallbladder packaging": 0.967,
+   "Cleaning and coagulation": 0.998,
+   "Gallbladder retraction": 0.991
+  }
+ },
+ "CNN + LSTM (causal)": {
+  "accuracy": 0.9934915773353752,
+  "macro_f1": 0.9923333647575951,
+  "jaccard": 0.9848750799453548,
+  "per_phase_f1": {
+   "Preparation": 0.998,
+   "Calot triangle dissection": 0.996,
+   "Clipping and cutting": 0.977,
+   "Gallbladder dissection": 0.994,
+   "Gallbladder packaging": 0.988,
+   "Cleaning and coagulation": 0.996,
+   "Gallbladder retraction": 0.997
+  }
+ }
+}

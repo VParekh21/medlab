@@ -111,4 +111,4 @@ def warn(text: str) -> None:
 
 def fig(f: go.Figure, height: int = 340, key: str | None = None) -> None:
     f.update_layout(template="medlab", height=height)
-    st.plotly_chart(f, use_container_width=True, config={"displayModeBar": False}, key=key)
+    st.plotly_chart(f, width="stretch", config={"displayModeBar": False}, key=key)

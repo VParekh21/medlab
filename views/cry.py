@@ -70,7 +70,10 @@ def _listen() -> None:
         cl = M.clips()
         lab = st.selectbox("Pick a labelled clip", M.LABELS, format_func=lambda s: f"a clip tagged “{s}”")
         options = [p for p, l_ in cl if l_ == lab]
-        i = st.slider("Clip", 1, len(options), 1)
+        if not options:
+            st.info("No example clips here. Choose Record or Upload instead.")
+            return
+        i = st.slider("Clip", 1, len(options), 1) if len(options) > 1 else 1
         path = options[i - 1]
         y, truth = M.load(path), lab
         st.audio(str(path))
@@ -130,7 +133,7 @@ def _evaluation(res: dict) -> None:
     for name, m in res["models"].items():
         rows.append({"model": name, "balanced accuracy": f"{m['balanced_accuracy']:.0%}", "macro-F1": f"{m['macro_f1']:.2f}", "plain accuracy": f"{m['accuracy']:.0%}",
                      **{f"{lab} recall": f"{m['recall'][lab]:.0%}" for lab in M.LABELS}})
-    st.dataframe(rows, hide_index=True, use_container_width=True)
+    st.dataframe(rows, hide_index=True, width="stretch")
     counts = res["counts"]
     T.cards([T.card("Recordings", f"{res['n']}", "Donate-a-Cry corpus"), *[T.card(k.title(), f"{v}", "clips") for k, v in counts.items()]])
     best_name, best = max(res["models"].items(), key=lambda kv: kv[1]["balanced_accuracy"])

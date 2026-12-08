@@ -118,4 +118,4 @@ def _keyframes(r: dict, T_: dict) -> None:
     for col, (name, i) in zip(cols, want):
         k = min(ks, key=lambda x: abs(x - i))
         img = pose.draw(frames[k], T_["landmarks"][k], 360 / h)
-        col.image(img, caption=f"{name} · {T_['t'][k]:.1f} s", use_container_width=True)
+        col.image(img, caption=f"{name} · {T_['t'][k]:.1f} s", width="stretch")

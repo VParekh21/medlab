@@ -35,8 +35,10 @@ ADVICE = {
 
 def clips() -> list[tuple[Path, str]]:
     out = []
+    # The full corpus if it has been downloaded; otherwise the few example clips that ship with the app.
+    root = RAW if RAW.exists() else OUT / "examples"
     for folder, lab in FOLDER.items():
-        out += [(p, lab) for p in sorted((RAW / folder).glob("*.wav"))]
+        out += [(p, lab) for p in sorted((root / folder).glob("*.wav"))]
     return out
 
 
