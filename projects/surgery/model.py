@@ -12,12 +12,12 @@ from __future__ import annotations
 
 import argparse
 import json
-from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
 
 from core.config import DATA
+from core.heavy import one_at_a_time
 from projects.surgery.simulate import PHASES
 
 OUT = DATA / "surgery"
@@ -25,7 +25,7 @@ CHOLEC = {"Preparation": 0, "CalotTriangleDissection": 1, "ClippingCutting": 2, 
           "GallbladderPackaging": 4, "CleaningCoagulation": 5, "GallbladderRetraction": 6}
 
 
-@lru_cache(maxsize=1)
+@one_at_a_time
 def encoder():
     import torch
     import torchvision

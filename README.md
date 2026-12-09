@@ -3,6 +3,10 @@
 Five health + AI projects in one clean Streamlit app. Each uses real public data where it exists, says plainly where it
 doesn't, and reports results the fair way. **Research demos, not medical devices.**
 
+| Home | Pill Identifier | Fall-Risk Walk Test |
+|---|---|---|
+| ![MedLab home](docs/screenshots/home.jpg) | ![Closest matches for a test pill photo](docs/screenshots/pill-identifier.jpg) | ![CDC Timed Up and Go measured at 11.4 s](docs/screenshots/fall-risk-walk-test.jpg) |
+
 | # | Project | What it does | Stack | Data |
 |---|---------|--------------|-------|------|
 | 01 | **Surgery Phase Recognizer** | Labels which of 7 steps of a gallbladder removal is happening, live | PyTorch, ResNet-18 CNN + causal LSTM, OpenCV | Cholec80 (needs access request); simulated stand-in until then |
@@ -32,6 +36,14 @@ python -m projects.cry.model && python -m projects.cry.pretrained
 python -m projects.surgery.model --demo                  # or --cholec80 /path once you have access
 streamlit run app.py --server.port 8540
 ```
+
+
+## Host it free (Streamlit Community Cloud)
+
+Sign in at [share.streamlit.io](https://share.streamlit.io) with GitHub → **Create app** → this repo, branch `main`, file `app.py`.
+`requirements.txt` and `packages.txt` are picked up automatically (CPU-only PyTorch for Python 3.12 or 3.13).
+The free tier has about 1 GB of memory, so online the app keeps one large model in memory at a time (`core/heavy.py`)
+and reloads a model from disk when you switch projects.
 
 Optional `.env`: `ANTHROPIC_API_KEY` (Claude explains trial eligibility; otherwise a cautious rule-based checker does).
 

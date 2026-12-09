@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from functools import lru_cache
 
 import numpy as np
 
 from core import llm
+from core.config import CLOUD
+from core.heavy import one_at_a_time
 
 EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 NEG = re.compile(r"\b(no|not|never|denies|without|negative for)\b", re.I)
@@ -31,11 +32,11 @@ class Patient:
         return ". ".join(b for b in bits if b)
 
 
-@lru_cache(maxsize=1)
+@one_at_a_time
 def _model():
     from sentence_transformers import SentenceTransformer
 
-    return SentenceTransformer(EMBED_MODEL)
+    return SentenceTransformer(EMBED_MODEL, device="cpu" if CLOUD else None)
 
 
 def embed(texts: list[str]) -> np.ndarray:

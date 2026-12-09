@@ -11,13 +11,13 @@ Evaluated on NLM's challenge photos (taken like a phone snapshot) against its cl
 """
 from __future__ import annotations
 
-from functools import lru_cache
 
 import numpy as np
 import pandas as pd
 from PIL import Image, ImageFilter, ImageOps
 
 from core.config import DATA
+from core.heavy import one_at_a_time
 
 DIR = DATA / "pills"
 MODEL = "facebook/dinov2-small"
@@ -63,7 +63,7 @@ def color_hist(im: Image.Image) -> np.ndarray:
     return (h.ravel() / max(h.sum(), 1)).astype(np.float32)
 
 
-@lru_cache(maxsize=1)
+@one_at_a_time
 def _model():
     import torch
     from transformers import AutoImageProcessor, AutoModel

@@ -6,16 +6,16 @@ an "infant cry" class), then a balanced logistic regression. Same 5-fold evaluat
 from __future__ import annotations
 
 import json
-from functools import lru_cache
 
 import numpy as np
 
+from core.heavy import one_at_a_time
 from projects.cry.model import LABELS, OUT, SR, clips, load
 
 AST = "MIT/ast-finetuned-audioset-10-10-0.4593"
 
 
-@lru_cache(maxsize=1)
+@one_at_a_time
 def _ast():
     from transformers import ASTFeatureExtractor, ASTForAudioClassification
 

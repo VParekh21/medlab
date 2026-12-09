@@ -9,11 +9,13 @@ scikit-learn>=1.5
 pillow>=10.4
 joblib>=1.4
 # 1 · surgery phases
-# On Linux hosts use the small CPU-only builds (the default download is several GB of GPU code). Needs Python 3.12.
-torch @ https://download.pytorch.org/whl/cpu/torch-2.14.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl ; sys_platform == "linux"
-torch>=2.4 ; sys_platform != "linux"
-torchvision @ https://download.pytorch.org/whl/cpu/torchvision-0.29.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl ; sys_platform == "linux"
-torchvision>=0.19 ; sys_platform != "linux"
+# On Linux hosts (e.g. Streamlit Community Cloud) use the small CPU-only builds; the default download is several GB of GPU code.
+torch @ https://download.pytorch.org/whl/cpu/torch-2.14.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl ; sys_platform == "linux" and platform_machine == "x86_64" and python_version == "3.12"
+torch @ https://download.pytorch.org/whl/cpu/torch-2.14.0%2Bcpu-cp313-cp313-manylinux_2_28_x86_64.whl ; sys_platform == "linux" and platform_machine == "x86_64" and python_version == "3.13"
+torch>=2.4 ; sys_platform != "linux" or platform_machine != "x86_64" or python_version not in "3.12 3.13"
+torchvision @ https://download.pytorch.org/whl/cpu/torchvision-0.29.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl ; sys_platform == "linux" and platform_machine == "x86_64" and python_version == "3.12"
+torchvision @ https://download.pytorch.org/whl/cpu/torchvision-0.29.0%2Bcpu-cp313-cp313-manylinux_2_28_x86_64.whl ; sys_platform == "linux" and platform_machine == "x86_64" and python_version == "3.13"
+torchvision>=0.19 ; sys_platform != "linux" or platform_machine != "x86_64" or python_version not in "3.12 3.13"
 opencv-python-headless>=4.10
 # 2 · baby cry
 librosa>=0.10.2

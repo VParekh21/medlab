@@ -19,3 +19,7 @@ def env(name: str, default: str = "") -> str:
     return os.getenv(name, default).strip()
 
 
+# Running on Streamlit Community Cloud (repo mounted under /mount/src), or MEDLAB_CLOUD=1 to test the same limits locally.
+CLOUD = str(ROOT).startswith("/mount/src") or env("MEDLAB_CLOUD") == "1"
+
+
